@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMDS Blockchain App</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <a class="navbar-brand" href="/">BMDS Blockchain</a>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Blockchain Upload Log</h2>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Owner (Ethereum Address)</th>
+                <th>IPFS CID</th>
+                <th>Policy</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for upload in uploads %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ upload.owner }}</td>
+                <td>
+                  <code>{{ upload.cid }}</code>
+                  {% if upload.cid %}
+                    <a href="https://ipfs.io/ipfs/{{ upload.cid }}" target="_blank" class="ml-2">[View]</a>
+                  {% endif %}
+                </td>
+                <td>{{ upload.policy }}</td>
+                <td>{{ upload.timestamp | datetimeformat }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5" class="text-center">No uploads found on the blockchain.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

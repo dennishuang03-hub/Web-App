@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- put these *just before* </body>, after your own index.js -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+
+    <title>Admin Dashboard</title>
+</head>
+
+<body>
+    <!-- Add-Hospital-Admin Modal -->
+    <div class="modal fade" id="addHospitalAdminModal" tabindex="-1">
+    <div class="modal-dialog">
+        <form action="{{ url_for('system_admin_dashboard') }}" method="post"
+            class="modal-content">
+        <input type="hidden" name="form_type" value="hospital_admin">
+
+        <div class="modal-header">
+            <h5 class="modal-title">Add Hospital Admin</h5>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input name="full_name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input name="username" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input name="password" type="password" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>Hospital Code</label>
+                <input name="hospital_code" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Hospital Name</label>
+                <input name="hospital_name" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input name="email" type="email" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input name="phone" class="form-control">
+            </div>
+      </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-primary" type="submit">Submit</button>
+        </div>
+        </form>
+    </div>
+    </div>
+
+
+    <!-- Add-Patient Modal -->
+    <div class="modal fade" id="addPatientModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form action="{{ url_for('hospital_admin_dashboard') }}" method="post" class="modal-content">
+            <input type="hidden" name="form_type" value="patient">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Patient</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="form-group">
+                <label>Hospital Name: </label>
+                <input name="hosp_name" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                <label>Username: </label>
+                <input name="username" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                <label>Password: </label>
+                <input name="password" type="password" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                <label>Birth Date: </label>
+                <input name="birth_date" type="date" class="form-control">
+                </div>
+
+                <div class="form-group">
+                <label>Contact Number: </label>
+                <input name="phone" class="form-control">
+                </div>
+
+                <div class="form-group">
+                <label>Email: </label>
+                <input name="email" type="email" class="form-control">
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="submit">Submit</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+        <!-- Add-Patient Modal -->
+    <div class="modal fade" id="addDoctorModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form action="{{ url_for('hospital_admin_dashboard') }}" method="post" class="modal-content">
+            <input type="hidden" name="form_type" value="doctor">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Doctor</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input name="full_name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input name="username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input name="password" type="password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input name="email" type="email" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Medical License</label>
+                    <input name="medical_license" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <input name="department" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Hospital Code</label>
+                    <input name="hospital_code" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>LicenceExpires</label>
+                    <input name="licence_expires" type="date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input name="phone" class="form-control">
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="submit">Submit</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <nav>
+        <div class="logo">
+            <div class="logo-image">
+                <img src="/static/images/logo.png" alt="">
+            </div>
+        </div>
+        <div class="menu-items">
+            <ul class="navLinks">
+                <li class="navList active">
+                    <a href="#">
+                        <ion-icon name="home-outline"></ion-icon>
+                        <span class="links">Dashboard</span>
+                    </a>
+                </li>
+                <li class="navList">
+                    <a href="#">
+                        <ion-icon name="folder-outline"></ion-icon>
+                        <span class="links">Hospital Admin List</span>
+                    </a>
+                </li>
+                <!-- <li class="navList">
+                    <a href="#">
+                        <ion-icon name="analytics-outline"></ion-icon>
+                        <span class="links">Analytics</span>
+                    </a>
+                </li>
+                <li class="navList">
+                    <a href="#">
+                        <ion-icon name="heart-outline"></ion-icon>
+                        <span class="links">Likes</span>
+                    </a>
+                </li>
+                <li class="navList">
+                    <a href="#">
+                        <ion-icon name="chatbubbles-outline"></ion-icon>
+                        <span class="links">Comments</span>
+                    </a>
+                </li> -->
+            </ul>
+            <ul class="bottom-link">    
+            <li>
+                <a href="{{ url_for('logout') }}"
+                onclick="return confirm('Are you sure you want to log out?');">
+                <ion-icon name="log-out-outline"></ion-icon>
+                <span class="links">Logout</span>
+                </a>
+            </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="container mt-3">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %} -->
+
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="overview">
+                <div class="title">
+                    <ion-icon name="speedometer"></ion-icon>
+                    <span class="text">Dashboard</span>
+                </div>
+                <div class="boxes">
+                    <div class="box box1">
+                        <ion-icon name="eye-outline"></ion-icon>
+                        <span class="text">Total Users</span>
+                        <span class="number" style="text-decoration: underline;">{{ total_users }}</span>
+                    </div>
+                    <div class="box box2">
+                        <ion-icon name="people-outline"></ion-icon>
+                        <span class="text">Total Admins</span>
+                        <span class="number" style="text-decoration: underline;">{{ total_admins }}</span>
+                    </div>
+                    <div class="box box3">
+                        <ion-icon name="chatbubbles-outline"></ion-icon>
+                        <span class="text">Total Doctors</span>
+                        <span class="number" style="text-decoration: underline;">{{ total_doctors }}</span>
+                    </div>
+                    <div class="box box4">
+                        <ion-icon name="car-sport-outline"></ion-icon>
+                        <span class="text">Total Patients</span>
+                        <span class="number" style="text-decoration: underline;">{{ total_patients }}</span>
+                    </div>
+                </div> 
+            </div>
+            
+
+            <!-- Recent Activities -->
+            <div class="data-table activityTable">
+                <div class="title">
+                    <ion-icon name="time-outline"></ion-icon>
+                    <span class="text">Patient Without SK</span>
+                </div>
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Patient List</h3>
+                            <div class="card-tools">
+                            <!-- real upload form (hidden) -->
+                            <form id="uploadForm" action="{{ url_for('patient_dashboard') }}"
+                                    method="post" enctype="multipart/form-data" style="display:none">
+                                <input type="file" id="fileInput" name="file" onchange="document.getElementById('uploadForm').submit();">
+                            </form>
+
+                            <!-- <button type="button" class="btn btn-primary btn-sm"
+                                    data-toggle="modal" data-target="#addPatientModal">
+                                <i class="fas fa-user-plus"></i> Add New Patient
+                            </button> -->
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 10px">#</th>
+                                        <th>ID</th>
+                                        <th>Username</th>
+                                        <th>FullName</th>
+                                        <th>Email</th>
+                                        <th>DOB</th>
+                                        <th>ContactNumber</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for p in patients %}
+                                <tr>
+                                    <td>{{ loop.index }}.</td>
+                                    <td>{{ p.UserID }}</td>
+                                    <td>{{ p.Username }}</td>
+                                    <td>{{ p.FullName }}</td>
+                                    <td>{{ p.Email }}</td>
+                                    <td>{{ p.BirthDate }}</td>
+                                    <td>{{ p.Phone }}</td>
+                                    <td>
+                                        <form method="post" style="display:inline">
+                                        <input type="hidden" name="user_id" value="{{ p.UserID }}">
+                                        <button class="btn btn-sm btn-success">Issue SK</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="8" class="text-center"><em>No patients without SK found.</em></td></tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="title">
+                    <ion-icon name="time-outline"></ion-icon>
+                    <span class="text">Doctor Without SK</span>
+                </div>
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Doctor List</h3>
+                            <div class="card-tools">
+                            <!-- real upload form (hidden) -->
+                            <form id="uploadForm" action="{{ url_for('patient_dashboard') }}"
+                                    method="post" enctype="multipart/form-data" style="display:none">
+                                <input type="file" id="fileInput" name="file" onchange="document.getElementById('uploadForm').submit();">
+                            </form>
+
+                            <!-- <button type="button" class="btn btn-primary btn-sm"
+                                    data-toggle="modal" data-target="#addDoctorModal">
+                                <i class="fas fa-user-plus"></i> Add New Doctor
+                            </button> -->
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 10px">#</th>
+                                        <th>ID</th>
+                                        <th>Username</th>
+                                        <th>Full Name</th>
+                                        <th>Email</th>
+                                        <th>Department</th>
+                                        <th>Medical License</th>
+                                        <th>Hospital Code</th>
+                                        <th>License Expiry</th>
+                                        <th>Contact Number</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for d in doctors %}
+                                <tr>
+                                    <td>{{ loop.index }}.</td>
+                                    <td>{{ d.UserID }}</td>
+                                    <td>{{ d.Username }}</td>
+                                    <td>{{ d.FullName }}</td>
+                                    <td>{{ d.Email }}</td>
+                                    <td>{{ d.Department }}</td>
+                                    <td>{{ d.MedicalLicence }}</td>
+                                    <td>{{ d.HospitalCode }}</td>
+                                    <td>{{ d.LicenceExpires }}</td>
+                                    <td>{{ d.Phone }}</td>
+                                    <td>
+                                    <form method="post" style="display:inline">
+                                        <input type="hidden" name="user_id" value="{{ d.UserID }}">
+                                        <button class="btn btn-sm btn-success">Issue SK</button>
+                                    </form>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="11" class="text-center"><em>No Doctor without SK found.</em></td></tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- Content -->
+            <div style="display:none" class="data-table userDetailsTable">
+                <div class="title">
+                    <ion-icon name="folder-outline"></ion-icon>
+                    <span class="text">Hospital Admin List</span>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Hospital Admin List</h3>
+                        <div class="card-tools">
+                        <button type="button" class="btn btn-primary btn-sm"
+                                data-toggle="modal" data-target="#addHospitalAdminModal">
+                            <i class="fas fa-user-plus"></i> Add Hospital Admin
+                        </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-0">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                <th>#</th>
+                                <th>UserID</th>
+                                <th>Username</th>
+                                <th>Full Name</th>
+                                <th>Hospital Code</th>
+                                <th>Hospital Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Action</th>  <!-- ⭐ NEW -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for a in hospital_admins %}
+                                <tr>
+                                <td>{{ loop.index }}.</td>
+                                <td>{{ a.UserID }}</td>
+                                <td>{{ a.Username }}</td>
+                                <td>{{ a.FullName or '—' }}</td>
+                                <td>{{ a.HospitalCode or '—' }}</td>
+                                <td>{{ a.HospitalName or '—' }}</td>
+                                <td>{{ a.Email or '—' }}</td>
+                                <td>{{ a.Phone or '—' }}</td>
+
+                                <!-- ⭐ NEW form – goes to the route we add in step 2 -->
+                                <td>
+                                    <form action="{{ url_for('delete_hadmin', uid=a.UserID) }}"
+                                            method="post"
+                                            onsubmit="return confirm('Delete this hospital admin?');">
+                                        <button class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash-alt"></i> Delete User
+                                        </button>
+                                    </form>
+                                </td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="8" class="text-center"><em>No hospital admins yet.</em></td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div style="display:none" class="data-table EditUserRole">
+                <div class="title">
+                    <ion-icon name="analytics-outline"></ion-icon>
+                    <span class="text">Analytics</span>
+                </div>
+                <div>
+                    <!-- Enter any table or section here -->
+                </div>
+            </div>
+
+            <!--  Likes -->
+            <div style="display:none" class="data-table VehicleDetails">
+                <div class="title">
+                    <ion-icon name="heart-outline"></ion-icon>
+                    <span class="text">Vehicles</span>
+                </div>
+                <div>
+                    <!-- Enter any table or section here -->
+                </div>
+            </div>
+
+            <!-- Downloads section -->
+            <div style="display:none" class="data-table downloads">
+                <div class="title">
+                    <ion-icon name="chatbubbles-outline"></ion-icon>
+                    <span class="text">Comments</span>
+                </div>
+                <div>
+                    <!-- Enter any table or section here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="/static/js/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+    <!-- Sources for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    
+</body>
+
+</html>

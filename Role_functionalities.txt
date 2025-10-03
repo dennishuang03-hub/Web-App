@@ -1,0 +1,72 @@
+Patient:
+- Upload The EHR
+- View The EHR
+- Delete The EHR
+- Define who can view each file via an expressive access formula (Boolean policy).
+  e.g: role:doctor AND dept:oncology
+- Share File ID (CID) with Doctor
+
+setiap start docker compose, jalankan code ini untuk generate params.py:
+docker compose run --rm flask python generate_params.py
+
+TEST UPLOAD 
+
+
+
+To get the plaintext of the file, run the following command:
+# pseudo‐code
+from crypto import cpabse_decrypt
+from base64 import b64encode
+
+ciphertext = open("encrypted.bin","rb").read()
+plaintext  = cpabse_decrypt(pk, sk, ciphertext)
+with open("recovered.pdf","wb") as out:
+    out.write(plaintext)
+
+
+/* PATIENTS who **do not yet have** a secret key */
+SELECT   l.UserID,
+         l.Username,
+         pp.FullName,
+         pp.BirthDate,
+         pp.Phone,
+         pp.Email,
+         l.Role
+FROM     login           AS l
+JOIN     patient_profile AS pp  ON pp.UserID = l.UserID
+LEFT JOIN user_seckey    AS sk  ON sk.UserID = l.UserID
+WHERE    l.Role = 3            -- 3 = patient  (adjust if you use other codes)
+  AND    sk.UserID IS NULL;    -- “missing” in user_seckey
+
+
+/* DOCTORS who **do not yet have** a secret key */
+SELECT   l.UserID,
+         l.Username,
+         dp.FullName,
+         dp.MedicalLicence,
+         dp.Department,
+         dp.Phone,
+         dp.Email,
+         l.Role
+FROM     login          AS l
+JOIN     doctor_profile AS dp  ON dp.UserID = l.UserID
+LEFT JOIN user_seckey   AS sk  ON sk.UserID = l.UserID
+WHERE    l.Role = 4            
+  AND    sk.UserID IS NULL;
+
+
+
+  <form action="{{ url_for('issue_sk') }}" method="post" style="display:inline">
+      <input type="hidden" name="user_id" value="{{ d.UserID }}">
+      <button class="btn btn-sm btn-success">Issue SK</button>
+  </form>
+
+  cd bmds-chain
+
+
+truffle migrate --reset --network ganache
+kita udh test untuk role patient add new patient dari hospital admin
+- nnti hrs test untuk add role doctor dari hospital admin
+- add secret key untuk patient dan doctor dari system admin
+- add file dari patient
+- search file dari doctor

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+    
+    <!-- jQuery first -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- then Bootstrap bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <title>Admin Dashboard</title>
+</head>
+
+<body>
+    
+    <!-- Upload-EHR Modal -->
+    <div class="modal fade" id="uploadModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form action="{{ url_for('patient_dashboard') }}" method="post"
+                enctype="multipart/form-data" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload EHR</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                <label style="margin-bottom: 0px;">Access Policy</label>
+                <input name="policy" class="form-control"
+                        placeholder="role:doctor AND dept:Cardiology" required>
+                <small style="margin-top: 0px;" class="form-text text-muted">
+                    e.g. role:doctor AND dept:Cardiology
+                </small>
+                </div>
+
+                <div class="form-group">
+                <label style="margin-bottom: 0px;">Keyword(s) (comma-separated)</label>
+                <input name="keywords" class="form-control"
+                        placeholder="heart angio 2024" required>
+                <small class="form-text text-muted">
+                    e.g. heart, angio, 2024
+                </small>
+                </div>
+
+                <div class="form-group">
+                <label>Select File</label>
+                <input name="file" type="file" class="form-control-file" required>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="submit">Encrypt & Upload</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+
+    <nav>
+        <div class="logo">
+            <div class="logo-image">
+                <img src="/static/images/logo.png" alt="">
+            </div>
+        </div>
+        <div class="menu-items">
+            <ul class="navLinks">
+                <li class="navList active">
+                    <a href="#">
+                        <ion-icon name="home-outline"></ion-icon>
+                        <span class="links">Dashboard</span>
+                    </a>
+                </li>
+                <!-- <li class="navList">
+                    <a href="#">
+                        <ion-icon name="folder-outline"></ion-icon>
+                        <span class="links">Content</span>
+                    </a>
+                </li>
+                <li class="navList">
+                    <a href="#">
+                        <ion-icon name="analytics-outline"></ion-icon>
+                        <span class="links">Analytics</span>
+                    </a>
+                </li>
+                <li class="navList">
+                    <a href="#">
+                        <ion-icon name="heart-outline"></ion-icon>
+                        <span class="links">Likes</span>
+                    </a>
+                </li>
+                <li class="navList">
+                    <a href="#">
+                        <ion-icon name="chatbubbles-outline"></ion-icon>
+                        <span class="links">Comments</span>
+                    </a>
+                </li> -->
+            </ul>
+            <ul class="bottom-link">    
+            <li>
+                <a href="{{ url_for('logout') }}"
+                onclick="return confirm('Are you sure you want to log out?');">
+                <ion-icon name="log-out-outline"></ion-icon>
+                <span class="links">Logout</span>
+                </a>
+            </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="overview">
+                <div class="title">
+                    <ion-icon name="speedometer"></ion-icon>
+                    <span class="text">Dashboard</span>
+                </div>
+                <div class="boxes">
+                    <div class="box box1">
+                        <ion-icon name="eye-outline"></ion-icon>
+                        <span class="text">Total Patient</span>
+                        <span class="number" style="text-decoration: underline;">{{ stats.total_patient }}</span>
+                    </div>
+                    <div class="box box2">
+                        <ion-icon name="people-outline"></ion-icon>
+                        <span class="text">My Upload</span>
+                        <span class="number" style="text-decoration: underline;">{{ stats.num_uploads }} files</span> 
+                    </div>
+                    <div class="box box3">
+                        <ion-icon name="chatbubbles-outline"></ion-icon>
+                        <span class="text">Storage on IPFS</span>
+                        <span class="number" style="text-decoration: underline;">{{ stats.megabytes }}</span> 
+                    </div>
+                    <div class="box box4">
+                        <ion-icon name="car-sport-outline"></ion-icon>
+                        <span class="text">Last upload</span>
+                        <span class="number" style="text-decoration: underline;">{{ stats.days_since }} days</span> 
+                    </div>
+                </div> 
+            </div>
+            
+
+            <!-- Recent Activities -->
+            <div class="data-table activityTable">
+                <div class="title">
+                    <ion-icon name="time-outline"></ion-icon>
+                    <span class="text">Recent Activities</span>
+                </div>
+                <div>
+                    <!-- AdminLTE Bordered Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Activity Log</h3>
+                            <div class="card-tools">
+                            <!-- real upload form (hidden) -->
+                            <form id="uploadForm" action="{{ url_for('patient_dashboard') }}"
+                                    method="post" enctype="multipart/form-data" style="display:none">
+                                <input type="file" id="fileInput" name="file" onchange="document.getElementById('uploadForm').submit();">
+                                <input type="hidden" name="policy" value="role:doctor">
+                            </form>
+
+                            <!-- pretty button that clicks the hidden file input -->
+                            <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#uploadModal">
+                                <i class="fas fa-upload"></i> Upload EHR
+                            </button>
+
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 10px">#</th>
+                                        <th style="width: 200px">Date</th>
+                                        <th style="width: 200px">Activity</th>
+                                        <th style="width: 300px">CID</th>
+                                        <th style="width: 100px">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if records %}
+                                        {% for r in records %}
+                                        <tr>
+                                            <td>{{ loop.index }}.</td>
+                                            <td>{{ r.uploaded_at or '' }}</td>
+                                            <td>Uploaded <strong>{{ r.filename }}</strong></td>
+                                            <td><span class="badge badge-info">{{ r.cid }}</span></td>
+                                            <td>
+                                                <a class="btn btn-success btn-sm" title="Download"
+                                                    href="{{ url_for('patient_download', rid=r.id) }}">
+                                                        Download
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr><td colspan="4" class="text-center"><em>No uploads yet</em></td></tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- Content -->
+            <div style="display:none" class="data-table userDetailsTable">
+                <div class="title">
+                    <ion-icon name="folder-outline"></ion-icon>
+                    <span class="text">Content</span>
+                </div>
+                <div>
+                    <!-- Enter any table or section here -->
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div style="display:none" class="data-table EditUserRole">
+                <div class="title">
+                    <ion-icon name="analytics-outline"></ion-icon>
+                    <span class="text">Analytics</span>
+                </div>
+                <div>
+                    <!-- Enter any table or section here -->
+                </div>
+            </div>
+
+            <!--  Likes -->
+            <div style="display:none" class="data-table VehicleDetails">
+                <div class="title">
+                    <ion-icon name="heart-outline"></ion-icon>
+                    <span class="text">Vehicles</span>
+                </div>
+                <div>
+                    <!-- Enter any table or section here -->
+                </div>
+            </div>
+
+            <!-- Downloads section -->
+            <div style="display:none" class="data-table downloads">
+                <div class="title">
+                    <ion-icon name="chatbubbles-outline"></ion-icon>
+                    <span class="text">Comments</span>
+                </div>
+                <div>
+                    <!-- Enter any table or section here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="/static/js/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+    <!-- Sources for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    
+</body>
+
+</html>

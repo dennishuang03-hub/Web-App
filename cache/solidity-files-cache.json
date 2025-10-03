@@ -1,0 +1,113 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "C:\\Users\\denni\\OneDrive\\Desktop\\Web_App\\contracts\\DataSharing.sol": {
+      "lastModificationDate": 1748884113112,
+      "contentHash": "3a0a294c650b199252dd84ec354baa9e",
+      "sourceName": "contracts/DataSharing.sol",
+      "solcConfig": {
+        "version": "0.8.20",
+        "settings": {
+          "evmVersion": "paris",
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.0"
+      ],
+      "artifacts": [
+        "DataSharing"
+      ]
+    },
+    "C:\\Users\\denni\\OneDrive\\Desktop\\Web_App\\contracts\\SearchLog.sol": {
+      "lastModificationDate": 1748884119636,
+      "contentHash": "91a27fd337f21968454d021b97963c18",
+      "sourceName": "contracts/SearchLog.sol",
+      "solcConfig": {
+        "version": "0.8.20",
+        "settings": {
+          "evmVersion": "paris",
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.0"
+      ],
+      "artifacts": [
+        "SearchLog"
+      ]
+    },
+    "C:\\Users\\denni\\OneDrive\\Desktop\\Web_App\\contracts\\UserManager.sol": {
+      "lastModificationDate": 1748884133080,
+      "contentHash": "ea9cd6dadb1cb2a9f7e7d291af3c6c5b",
+      "sourceName": "contracts/UserManager.sol",
+      "solcConfig": {
+        "version": "0.8.20",
+        "settings": {
+          "evmVersion": "paris",
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.0"
+      ],
+      "artifacts": [
+        "UserManager"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+Flask>=2.3          
+Werkzeug==2.3.7
+flask-cors==3.0.10
+Flask-SQLAlchemy>=3.0
+Flask-Login==0.6.2
+requests==2.32.3
+click>=8.1         
+mysql-connector-python
+
+# ─── BMDS / crypto / storage dependencies ───────────────────────────
+ipfshttpclient>=0.8.0a2
+web3>=6.17.0
+pycryptodome>=3.20.0
